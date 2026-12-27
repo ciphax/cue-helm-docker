@@ -1,4 +1,4 @@
-FROM alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS extractor
+FROM alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS extractor
 
 ARG TARGETOS
 ARG TARGETARCH
@@ -21,7 +21,7 @@ ADD https://github.com/mikefarah/yq/releases/download/v${YQ_VERSION}/yq_${TARGET
 RUN chmod +x yq
 
 
-FROM alpine@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 RUN apk add --no-cache bash gettext-envsubst
 ENTRYPOINT ["/bin/bash"]
